@@ -19,4 +19,4 @@ public void finish(){}
 public void move(){}
 ```
 
-When trying to decipher the obfuscated NMS PathfinderGoals, knowing what these inherited methods mean is invaluable.
+When trying to decipher the obfuscated NMS PathfinderGoals, knowing what these inherited methods mean is invaluable. You could also use this information to create and inject an entirely custom PathfinderGoal, implementing the required methods with whatever you intend.
