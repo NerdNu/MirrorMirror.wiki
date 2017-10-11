@@ -1,0 +1,1 @@
+MirrorMirror is primarily a library plugin for other Bukkit/Spigot plugins to use as a layer of abstraction, creating a relatively simple API for modifying entity AI without creating NMS dependencies. Below are some sample use cases.
