@@ -1,1 +1,26 @@
 MirrorMirror is primarily a library plugin for other Bukkit/Spigot plugins to use as a layer of abstraction, creating a relatively simple API for modifying entity AI without creating NMS dependencies. Below are some sample use cases.
+
+
+## Add AI to Giants
+
+[Giants](https://minecraft.gamepedia.com/Giant) are available to spawn in Minecraft, but Mojang doesn't apply any AI to them. So let's give them regular zombie behaviour!
+
+```java
+LivingEntity base = (LivingEntity) p.getWorld().spawnEntity(location, EntityType.GIANT);
+ExtendedEntity e = new ExtendedEntity(base); //wrap the entity with MirrorMirror's ExtendedEntity
+e.injectGoal(0, new FloatGoal(base));
+e.injectGoal(2, new MeleeAttack(base, 1.0d, false));
+e.injectGoal(5, new MoveTowardRestriction(base, 1.0d));
+e.injectGoal(7, new RandomStrollLand(base, 1.0d));
+e.injectGoal(8, new LookAtPlayer(base));
+e.injectGoal(8, new RandomLookAround(base));
+e.injectGoal(6, new MoveThroughVillage(base, 1.0d, false));
+e.injectTarget(1, new HurtByTarget(base, true, "EntityPigZombie"));
+e.injectTarget(2, new NearestAttackableTarget(base, "EntityHuman"));
+e.injectTarget(3, new NearestAttackableTarget(base, "EntityVillager"));
+e.injectTarget(3, new NearestAttackableTarget(base, "EntityIronGolem"));
+```
+
+The above goals and targets, and their associated priorities, are straight from the NMS EntityZombie class. The one change is the use of PathfinderGoalMeleeAttack instead of PathfinderGoalZombieAttack, because the latter will only accept an actual Zombie entity.
+
+The Giant will roam around and attack like a regular zombie now, until the server restarts. This is because the changes MirrorMirror makes to the entity are not persistent. To make Giants retain their AI across restarts, you would have to re-add it in an event, such as on chunk load.
