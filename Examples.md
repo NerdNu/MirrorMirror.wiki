@@ -67,7 +67,7 @@ e.clearTargets();
 
 ## A Skeleton that Shoots Villagers and Avoids Chickens
 
-This sample Skeleton will aggressively seek out and shoot villagers, hide from the sun, and run away from any chickens it comes across.
+This sample Skeleton will aggressively seek out and shoot villagers, hide from the sun, and run away from any chickens it comes across. If a player attacks it, it will become aggressive to the player.
 
 ```java
 LivingEntity livingEntity = (LivingEntity) loc.getWorld().spawnEntity(loc, EntityType.SKELETON);
@@ -77,6 +77,6 @@ e.injectGoal(1, new BowShoot(base, 1.0d, 20, 15.0f));
 e.injectGoal(3, new FleeSun(base, 1.5d));
 e.injectGoal(3, new AvoidTarget(base, "EntityChicken", 2.0F, 1.0D, 1.2D));
 e.clearTargets();
-e.injectTarget(2, new NearestAttackableTarget(base, "EntityHuman"));
+e.injectTarget(1, new HurtByTarget(base, true, "EntityHuman"));
 e.injectTarget(2, new NearestAttackableTarget(base, "EntityVillager"));
 ```
