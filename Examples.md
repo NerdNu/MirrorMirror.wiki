@@ -6,7 +6,7 @@ MirrorMirror is primarily a library plugin for other Bukkit/Spigot plugins to us
 [Giants](https://minecraft.gamepedia.com/Giant) are available to spawn in Minecraft, but Mojang doesn't apply any AI to them. So let's give them regular zombie behaviour!
 
 ```java
-LivingEntity base = (LivingEntity) p.getWorld().spawnEntity(location, EntityType.GIANT);
+LivingEntity base = (LivingEntity) loc.getWorld().spawnEntity(loc, EntityType.GIANT);
 ExtendedEntity e = new ExtendedEntity(base); //wrap the entity with MirrorMirror's ExtendedEntity
 e.injectGoal(0, new FloatGoal(base));
 e.injectGoal(2, new MeleeAttack(base, 1.0d, false));
@@ -34,4 +34,15 @@ MirrorMirror exposes a couple of setter methods to modify the radius of a creepe
 ExtendedEntity e = new ExtendedEntity(livingEntity);
 e.setCreeperExplosionRadius(12); // 12 block radius
 e.setCreeperMaxFuseTicks(8); // the maximum fuse time will only be 8 ticks
+```
+
+
+## Make an Entity Walk to a Specified Location
+
+MirrorMirror has a convenient `walkTo(Location loc)` method that hooks into Minecraft's navigation system and makes the entity pathfind to the specified location and walk to it.
+
+```java
+LivingEntity livingEntity = (LivingEntity) loc.getWorld().spawnEntity(loc, EntityType.CHICKEN);
+ExtendedEntity e = new ExtendedEntity(livingEntity);
+e.walkTo(livingEntity.getLocation().add(10, 0, 0), 1.0f); //go 10 blocks relative on the Z axis at regular speed
 ```
