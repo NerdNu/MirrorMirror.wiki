@@ -48,18 +48,35 @@ e.walkTo(livingEntity.getLocation().add(10, 0, 0), 1.0f); //go 10 blocks relativ
 ```
 
 
-## A Passive Zombie that Looks Around
+## A Passive Zombie That Looks Around
 
 In this example, we'll make use of the alternate signature for `injectGoals()`, which takes a variable number of arguments. Whereas in previous examples, we manually cleared the existing goals and injected individual goals with specific priorities, this alternate syntax will automatically clear existing goals and insert the goals with ordinal priorities matching the position in the method call. `injectTargets()` also has this alternate syntax.
 
 The zombie in this example should do nothing but stand around, looking at the nearest player, and float if spawned in water. (Mobs that lack `FloatGoal` will sink and drown.)
 
 ```java
-LivingEntity base = (LivingEntity) loc.getWorld().spawnEntity(loc.getLocation(), EntityType.ZOMBIE);
+LivingEntity base = (LivingEntity) loc.getWorld().spawnEntity(loc, EntityType.ZOMBIE);
 ExtendedEntity e = new ExtendedEntity(base);
 e.injectGoals(
     new FloatGoal(base),
     new LookAtPlayer(base)
 );
 e.clearTargets();
+```
+
+
+## A Skeleton that Shoots Villagers and Avoids Chickens
+
+This sample Skeleton will aggressively seek out and shoot villagers, hide from the sun, and run away from any chickens it comes across.
+
+```java
+LivingEntity livingEntity = (LivingEntity) loc.getWorld().spawnEntity(loc, EntityType.SKELETON);
+ExtendedEntity e = new ExtendedEntity(base);
+e.clearGoals();
+e.injectGoal(1, new BowShoot(base, 1.0d, 20, 15.0f));
+e.injectGoal(3, new FleeSun(base, 1.5d));
+e.injectGoal(3, new AvoidTarget(base, "EntityChicken", 2.0F, 1.0D, 1.2D));
+e.clearTargets();
+e.injectTarget(2, new NearestAttackableTarget(base, "EntityHuman"));
+e.injectTarget(2, new NearestAttackableTarget(base, "EntityVillager"));
 ```
