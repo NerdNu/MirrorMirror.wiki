@@ -24,3 +24,14 @@ e.injectTarget(3, new NearestAttackableTarget(base, "EntityIronGolem"));
 The above goals and targets, and their associated priorities, are straight from the NMS EntityZombie class. The one change is the use of PathfinderGoalMeleeAttack instead of PathfinderGoalZombieAttack, because the latter will only accept an actual Zombie entity.
 
 The Giant will roam around and attack like a regular zombie now, until the server restarts. This is because the changes MirrorMirror makes to the entity are not persistent. To make Giants retain their AI across restarts, you would have to re-add it in an event, such as on chunk load.
+
+
+## Modify Creeper Explosion Radius and Fuse Time
+
+MirrorMirror exposes a couple of setter methods to modify the radius of a creeper explosion, as well as the maximum number of ticks for the fuse delay before it goes boom.
+
+```java
+ExtendedEntity e = new ExtendedEntity(livingEntity);
+e.setCreeperExplosionRadius(12); // 12 block radius
+e.setCreeperMaxFuseTicks(8); // the maximum fuse time will only be 8 ticks
+```
