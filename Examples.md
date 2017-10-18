@@ -86,10 +86,10 @@ e.injectTarget(2, new NearestAttackableTarget(base, "EntityVillager"));
 
 The `LLamaFollow` goal will cause a Llama to join caravans, while the `ArrowAttack` goal is used with llamas for the spit attack.
 
-``java
+```java
 e.clearGoals();
 e.injectGoal(1, new LlamaFollow(base, 2.0d));
 e.injectGoal(2, new ArrowAttack(base, 1.25d, 40, 20.0f));
 e.clearTargets();
 e.injectTarget(1, new NearestAttackableTarget(base, "EntityHuman"));
-``
+```
